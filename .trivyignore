@@ -1,0 +1,13 @@
+# Unfixed Debian 13 findings in libraries copied into the distroless runtime.
+# Not reachable: the toolkit uses SQLite only for a plain budget table (no FTS5)
+# and never runs an OpenSSL QUIC server. Each entry expires on 2027-01-31, so the
+# scan fails again if Debian has not shipped a fix by then.
+
+# libsqlite3-0: FTS5 heap overflows, fixed upstream in SQLite 3.54.0
+CVE-2026-119373 exp:2027-01-31
+CVE-2026-119374 exp:2027-01-31
+CVE-2026-119379 exp:2027-01-31
+
+# libssl3t64: QUIC server denial of service, fixed upstream in OpenSSL 3.5.10
+CVE-2026-107494 exp:2027-01-31
+CVE-2026-124709 exp:2027-01-31
