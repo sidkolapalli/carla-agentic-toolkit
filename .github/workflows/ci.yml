@@ -115,6 +115,8 @@ jobs:
           docker run --rm --network none \
             --mount type=volume,source=carla-trivy-cache,target=/root/.cache/trivy \
             --mount "type=bind,source=$RUNNER_TEMP/container-scan,target=/scan" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/.trivyignore,target=/config/.trivyignore,readonly" \
             "$TRIVY_IMAGE" image --input /scan/image.tar \
             --skip-db-update --skip-java-db-update --skip-version-check --disable-telemetry \
-            --offline-scan --scanners vuln --severity HIGH,CRITICAL --exit-code 1
+            --offline-scan --scanners vuln --severity HIGH,CRITICAL --exit-code 1 \
+            --ignorefile /config/.trivyignore
